@@ -1,0 +1,748 @@
+/*
+  "Broadcast" theme - navy/chrome/teal, taken from the league logo. Used by
+  the season recap and ADP pages. The keeper page stays on terminal.css - a
+  deliberately different, single-purpose look for a different job (a private
+  working tool vs. a page meant to be shared around), where a CRT terminal
+  going light doesn't make sense.
+
+  Dark by default (matches the logo's baked-in navy background), but with a
+  real light mode behind a toggle - unreadable outdoors otherwise. Both
+  modes share the same --cat-1..6 chart colors: validated (node
+  validate_palette.js) against BOTH the dark and light surface below, so no
+  separate light-mode categorical set was needed.
+*/
+:root {
+  color-scheme: dark;
+
+  --bg:        #00030c;
+  --panel:     #0b1220;
+  --panel-2:   #121b30;
+  --line:      #1f2b45;
+
+  --text:      #eef0f4;
+  --text-dim:  #9aa5bd;
+  --text-mute: #5f6b85;
+
+  --brand:     #2dd0d6;  /* headline/link/glow accent - the logo's brush-stroke teal */
+  --brand-dim: #185a5f;
+  --brand-tint: rgba(45, 208, 214, 0.08);
+
+  /* Categorical - validated (node validate_palette.js): all six checks pass
+     in both dark (surface #00030c) and light (surface #ffffff) mode
+     (protan/orange<->green sits in the legal 6-8 CVD floor band, which is
+     fine because every use here is paired with a direct label). Fixed
+     order, never cycled or reassigned per-filter. */
+  --cat-1: #1c95dc;  /* blue */
+  --cat-2: #f2404c;  /* red */
+  --cat-3: #7c52d6;  /* purple */
+  --cat-4: #1a9aa6;  /* teal */
+  --cat-5: #c8721e;  /* orange */
+  --cat-6: #2c9a58;  /* green */
+
+  --good:  #2c9a58;
+  --bad:   #f2404c;
+
+  /* Faint scattered football + backwards-"n" + mini bar-chart (all three
+     lifted from the logo's mark) tiling behind the broadcast pages - keeps
+     them from feeling as bare as a plain solid fill, without competing
+     with panel content. Two of each icon per tile, not one - a single
+     instance of an icon can land on top of text/cards and read as
+     missing depending on viewport width; two gives it decent odds of
+     landing somewhere visible. */
+  --bg-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIj4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLDYwKSByb3RhdGUoLTE1KSBzY2FsZSgxKSIgZmlsbD0icmdiYSg0NSwyMDgsMjE0LDAuMTgpIj4KICAgIDxwYXRoIGQ9Ik0gLTE1LDAgUSAtOCwtOSAwLC05IFEgOCwtOSAxNSwwIFEgOCw5IDAsOSBRIC04LDkgLTE1LDAgWiIvPgogICAgPGcgc3Ryb2tlPSIjMDAwMzBjIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxsaW5lIHgxPSItNyIgeTE9IjAiIHgyPSI3IiB5Mj0iMCIvPgogICAgICA8bGluZSB4MT0iLTQiIHkxPSItMi41IiB4Mj0iLTQiIHkyPSIyLjUiLz4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSItMyIgeDI9IjAiIHkyPSIzIi8+CiAgICAgIDxsaW5lIHgxPSI0IiB5MT0iLTIuNSIgeDI9IjQiIHkyPSIyLjUiLz4KICAgIDwvZz4KICA8L2c+CiAgICAKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAsNTApIHJvdGF0ZSgxMCkgc2NhbGUoMSkiPgogICAgPHRleHQgeD0iMCIgeT0iMCIgdHJhbnNmb3JtPSJzY2FsZSgtMSwxKSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiCiAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjI2IiBmaWxsPSJyZ2JhKDQ1LDIwOCwyMTQsMC4xOCkiPm48L3RleHQ+CiAgPC9nPgogICAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjIyLDc4KSByb3RhdGUoLTgpIHNjYWxlKDEpIiBmaWxsPSJyZ2JhKDQ1LDIwOCwyMTQsMC4xOCkiPgogICAgPHJlY3QgeD0iLTExIiB5PSItNCIgd2lkdGg9IjYiIGhlaWdodD0iMTQiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSItMiIgeT0iLTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjE5IiByeD0iMSIvPgogICAgPHJlY3QgeD0iNyIgeT0iLTE0IiB3aWR0aD0iNiIgaGVpZ2h0PSIyNCIgcng9IjEiLz4KICA8L2c+CiAgICAKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NSwyMDUpIHJvdGF0ZSgtMTIpIHNjYWxlKDEpIj4KICAgIDx0ZXh0IHg9IjAiIHk9IjAiIHRyYW5zZm9ybT0ic2NhbGUoLTEsMSkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0icmdiYSg0NSwyMDgsMjE0LDAuMTgpIj5uPC90ZXh0PgogIDwvZz4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0OCwyMjIpIHJvdGF0ZSgyMCkgc2NhbGUoMSkiIGZpbGw9InJnYmEoNDUsMjA4LDIxNCwwLjE4KSI+CiAgICA8cGF0aCBkPSJNIC0xNSwwIFEgLTgsLTkgMCwtOSBRIDgsLTkgMTUsMCBRIDgsOSAwLDkgUSAtOCw5IC0xNSwwIFoiLz4KICAgIDxnIHN0cm9rZT0iIzAwMDMwYyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8bGluZSB4MT0iLTciIHkxPSIwIiB4Mj0iNyIgeTI9IjAiLz4KICAgICAgPGxpbmUgeDE9Ii00IiB5MT0iLTIuNSIgeDI9Ii00IiB5Mj0iMi41Ii8+CiAgICAgIDxsaW5lIHgxPSIwIiB5MT0iLTMiIHgyPSIwIiB5Mj0iMyIvPgogICAgICA8bGluZSB4MT0iNCIgeTE9Ii0yLjUiIHgyPSI0IiB5Mj0iMi41Ii8+CiAgICA8L2c+CiAgPC9nPgogICAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI4LDE5OCkgcm90YXRlKDE1KSBzY2FsZSgxKSIgZmlsbD0icmdiYSg0NSwyMDgsMjE0LDAuMTgpIj4KICAgIDxyZWN0IHg9Ii0xMSIgeT0iLTQiIHdpZHRoPSI2IiBoZWlnaHQ9IjE0IiByeD0iMSIvPgogICAgPHJlY3QgeD0iLTIiIHk9Ii05IiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgcng9IjEiLz4KICAgIDxyZWN0IHg9IjciIHk9Ii0xNCIgd2lkdGg9IjYiIGhlaWdodD0iMjQiIHJ4PSIxIi8+CiAgPC9nPgogIDwvc3ZnPg==");
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg:        #f4f6f9;
+  --panel:     #ffffff;
+  --panel-2:   #edf0f5;
+  --line:      #dde2ea;
+
+  --text:      #12151c;
+  --text-dim:  #4b5566;
+  --text-mute: #6b7688;
+
+  --brand:     #086d73;
+  --brand-dim: #bfe6e8;
+  --brand-tint: rgba(8, 109, 115, 0.08);
+
+  --good:  #217a45;
+  --bad:   #c22f3a;
+
+  --bg-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIj4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLDYwKSByb3RhdGUoLTE1KSBzY2FsZSgxKSIgZmlsbD0icmdiYSg4LDEwOSwxMTUsMC4xMikiPgogICAgPHBhdGggZD0iTSAtMTUsMCBRIC04LC05IDAsLTkgUSA4LC05IDE1LDAgUSA4LDkgMCw5IFEgLTgsOSAtMTUsMCBaIi8+CiAgICA8ZyBzdHJva2U9IiNmNGY2ZjkiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPGxpbmUgeDE9Ii03IiB5MT0iMCIgeDI9IjciIHkyPSIwIi8+CiAgICAgIDxsaW5lIHgxPSItNCIgeTE9Ii0yLjUiIHgyPSItNCIgeTI9IjIuNSIvPgogICAgICA8bGluZSB4MT0iMCIgeTE9Ii0zIiB4Mj0iMCIgeTI9IjMiLz4KICAgICAgPGxpbmUgeDE9IjQiIHkxPSItMi41IiB4Mj0iNCIgeTI9IjIuNSIvPgogICAgPC9nPgogIDwvZz4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMCw1MCkgcm90YXRlKDEwKSBzY2FsZSgxKSI+CiAgICA8dGV4dCB4PSIwIiB5PSIwIiB0cmFuc2Zvcm09InNjYWxlKC0xLDEpIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIKICAgICAgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9InJnYmEoOCwxMDksMTE1LDAuMTIpIj5uPC90ZXh0PgogIDwvZz4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMiw3OCkgcm90YXRlKC04KSBzY2FsZSgxKSIgZmlsbD0icmdiYSg4LDEwOSwxMTUsMC4xMikiPgogICAgPHJlY3QgeD0iLTExIiB5PSItNCIgd2lkdGg9IjYiIGhlaWdodD0iMTQiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSItMiIgeT0iLTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjE5IiByeD0iMSIvPgogICAgPHJlY3QgeD0iNyIgeT0iLTE0IiB3aWR0aD0iNiIgaGVpZ2h0PSIyNCIgcng9IjEiLz4KICA8L2c+CiAgICAKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NSwyMDUpIHJvdGF0ZSgtMTIpIHNjYWxlKDEpIj4KICAgIDx0ZXh0IHg9IjAiIHk9IjAiIHRyYW5zZm9ybT0ic2NhbGUoLTEsMSkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0icmdiYSg4LDEwOSwxMTUsMC4xMikiPm48L3RleHQ+CiAgPC9nPgogICAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ4LDIyMikgcm90YXRlKDIwKSBzY2FsZSgxKSIgZmlsbD0icmdiYSg4LDEwOSwxMTUsMC4xMikiPgogICAgPHBhdGggZD0iTSAtMTUsMCBRIC04LC05IDAsLTkgUSA4LC05IDE1LDAgUSA4LDkgMCw5IFEgLTgsOSAtMTUsMCBaIi8+CiAgICA8ZyBzdHJva2U9IiNmNGY2ZjkiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPGxpbmUgeDE9Ii03IiB5MT0iMCIgeDI9IjciIHkyPSIwIi8+CiAgICAgIDxsaW5lIHgxPSItNCIgeTE9Ii0yLjUiIHgyPSItNCIgeTI9IjIuNSIvPgogICAgICA8bGluZSB4MT0iMCIgeTE9Ii0zIiB4Mj0iMCIgeTI9IjMiLz4KICAgICAgPGxpbmUgeDE9IjQiIHkxPSItMi41IiB4Mj0iNCIgeTI9IjIuNSIvPgogICAgPC9nPgogIDwvZz4KICAgIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyOCwxOTgpIHJvdGF0ZSgxNSkgc2NhbGUoMSkiIGZpbGw9InJnYmEoOCwxMDksMTE1LDAuMTIpIj4KICAgIDxyZWN0IHg9Ii0xMSIgeT0iLTQiIHdpZHRoPSI2IiBoZWlnaHQ9IjE0IiByeD0iMSIvPgogICAgPHJlY3QgeD0iLTIiIHk9Ii05IiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgcng9IjEiLz4KICAgIDxyZWN0IHg9IjciIHk9Ii0xNCIgd2lkdGg9IjYiIGhlaWdodD0iMjQiIHJ4PSIxIi8+CiAgPC9nPgogIDwvc3ZnPg==");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-pattern);
+  background-repeat: repeat;
+  color: var(--text);
+  font-family: "Karla", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Headline font (Oswald, loaded via Google Fonts in each page's <head>) -
+   the small-caps "eyebrow" labels (section headers, tile labels, bracket
+   round labels all share this same look already). The big H1 gets the
+   same treatment via .site-header h1 below. Body copy and tables stay on
+   Inter - a condensed display font on dense stat tables punishes
+   readability. */
+.section-title,
+.bracket-round-title,
+.tile-label {
+  font-family: "Oswald", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+/* ---------- lock screen ---------- */
+
+#lock-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lock-box {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 26px;
+}
+
+.lock-box img.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.lock-box p {
+  margin: 0 0 8px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.lock-box p.lock-title {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.prompt-line .dollar { color: var(--brand); font-weight: 700; }
+.prompt-line input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.lock-error {
+  color: var(--bad);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: none;
+}
+.lock-error.show { display: block; }
+
+/* ---------- header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 0 28px;
+}
+
+/* Flex items refuse to shrink below their content's width by default
+   (min-width: auto) - without this, nav.resources's own overflow-x:auto
+   never kicks in, since the whole header just grows past the viewport
+   to fit the unwrapped nav instead of scrolling it internally. */
+.site-header > div { min-width: 0; width: 100%; }
+
+/* Fixed, not a header child - so it's reachable from the lock screen too
+   (readability outdoors is exactly as much a problem before login). */
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-toggle:hover { border-color: var(--brand-dim); }
+
+.site-header img.logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-family: "Oswald", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.site-header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+nav.resources {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+nav.resources::-webkit-scrollbar { display: none; }
+
+nav.resources a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+nav.resources a:hover { color: var(--brand); text-decoration: none; }
+nav.resources a.active { color: var(--brand); font-weight: 800; }
+nav.resources .nav-arrow { font-size: 0.8em; margin-left: 0.15em; opacity: 0.7; }
+nav.resources .nav-sep { color: var(--text-mute); }
+
+@media (max-width: 480px) {
+  .site-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* ---------- layout primitives ---------- */
+
+.section {
+  margin-top: 44px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+
+/* One-line caption directly under a .section-title, in place of the card
+   itself - for the rare case a section needs a sentence of context
+   (e.g. what the numbers in the table below actually mean). Not a
+   catch-all for prose; keep it to one short line. */
+.section-note {
+  margin: -8px 0 14px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.empty-state {
+  color: var(--text-mute);
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ---------- team chip - logo + name + manager, used anywhere a team is
+   named so the manager behind it is never just a bare team name ---------- */
+
+.team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-chip img.chip-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--panel-2);
+  flex-shrink: 0;
+}
+.team-chip .chip-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.team-chip .chip-name { font-weight: 700; font-size: 0.95rem; }
+.team-chip .chip-owner { font-size: 0.78rem; color: var(--text-dim); }
+
+.team-chip-sm { gap: 8px; }
+.team-chip-sm img.chip-logo { width: 24px; height: 24px; border-radius: 50%; }
+.team-chip-sm .chip-name { font-size: 0.85rem; }
+.team-chip-sm .chip-owner { font-size: 0.7rem; }
+
+.team-chip-xs { gap: 6px; }
+.team-chip-xs img.chip-logo { width: 18px; height: 18px; border-radius: 50%; }
+.team-chip-xs .chip-name { font-size: 0.8rem; }
+.team-chip-xs .chip-owner { font-size: 0.68rem; }
+
+.matchup-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 12px;
+}
+.matchup-connector {
+  font-size: 0.7rem;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  padding-left: 32px;
+}
+
+.tile-team-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tile-team-byline .byline-label {
+  font-size: 0.78rem;
+  color: var(--text-mute);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.stat .stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.stat .stat-label {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+.stat-sub {
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+.stat-rank {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.75;
+}
+
+/* ---------- playoff bracket ---------- */
+
+.bracket {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.bracket-round {
+  flex: 1;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bracket-round-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bracket-match {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bracket-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  opacity: 0.55;
+}
+.bracket-team.winner { opacity: 1; }
+
+.bracket-seed { font-size: 0.85em; font-weight: 600; color: var(--text-mute); }
+
+.bracket-score {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.bracket-team.winner .bracket-score { color: var(--brand); }
+
+.bracket-bye {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.bracket-bye-label {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-mute);
+}
+
+@media (max-width: 640px) {
+  .bracket-round { min-width: 200px; }
+}
+
+/* ---------- standings rows ---------- */
+
+.team-rows { display: flex; flex-direction: column; gap: 10px; }
+
+.team-row {
+  display: grid;
+  grid-template-columns: 28px 40px 1fr auto 1.4fr;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.team-row.rank-1 {
+  border-color: var(--brand-dim);
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+}
+.team-row.rank-1 .team-row-rank { color: var(--brand); }
+.team-row.rank-2 { border-color: var(--line); background: var(--panel-2); }
+
+.team-row-rank {
+  font-weight: 800;
+  color: var(--text-mute);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.team-row img.team-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--panel-2);
+}
+
+.team-row-name { font-weight: 700; font-size: 0.92rem; }
+.team-row-owner { color: var(--text-dim); font-size: 0.8rem; margin-top: 1px; }
+
+.team-row-stats {
+  display: flex;
+  gap: 22px;
+  white-space: nowrap;
+}
+.team-row-stats .stat-value { font-size: 0.95rem; }
+.team-row-stats .stat-label { font-size: 0.65rem; }
+
+.scorer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.scorer-list .tile-label { margin-bottom: 3px; }
+.scorer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+.scorer-row .scorer-name { color: var(--text); }
+.scorer-row .scorer-pts { color: var(--brand); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .team-row { grid-template-columns: 24px 36px 1fr; grid-template-rows: auto auto; }
+  .team-row-stats { grid-column: 1 / -1; padding-left: 60px; flex-wrap: wrap; row-gap: 8px; white-space: normal; }
+  .scorer-list { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--line); padding-left: 60px; padding-top: 8px; margin-top: 4px; }
+}
+
+/* ---------- chart ---------- */
+
+.chart-controls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chart-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.chart-controls select {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+}
+.chart-controls select:focus { border-color: var(--brand-dim); }
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.chart-legend-item { display: flex; align-items: center; gap: 8px; }
+.chart-legend .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-svg .gridline { stroke: var(--line); stroke-width: 1; }
+.chart-svg .axis-label { fill: var(--text-mute); font-size: 10px; }
+.chart-svg .avg-line { stroke: var(--text-mute); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+.chart-svg .series-line { stroke-width: 2.5; fill: none; }
+.chart-svg .end-dot { stroke: var(--panel); stroke-width: 2; }
+.chart-svg .end-label { font-size: 11px; font-weight: 700; }
+
+/* ---------- stat cards (top performances / superlatives) ---------- */
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tile-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.tile-headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.tile-detail {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.tile-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-top: 10px;
+}
+
+.pos-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: #05060b;
+  vertical-align: middle;
+}
+.pos-QB   { background: var(--cat-3); }
+.pos-RB   { background: var(--cat-6); }
+.pos-WR   { background: var(--cat-1); }
+.pos-TE   { background: var(--cat-5); }
+.pos-D\/ST { background: var(--cat-2); }
+.pos-K    { background: var(--cat-4); }
+
+.rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: rank;
+}
+.rank-list li {
+  counter-increment: rank;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-list li:last-child { border-bottom: none; }
+.rank-list li::before {
+  content: counter(rank);
+  font-weight: 800;
+  color: var(--text-mute);
+  font-size: 0.85rem;
+  width: 1.2em;
+  flex-shrink: 0;
+}
+.rank-list .rank-main { flex: 1; font-weight: 600; }
+.rank-list .rank-main .rank-chip-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rank-list .rank-sub { color: var(--text-dim); font-size: 0.82rem; margin-top: 4px; }
+.rank-list .rank-value { font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+
+/* Forces onto its own line within the li (flex-wrap trick) - extra detail
+   under a rank-list entry without restructuring the whole row. */
+.rank-list .rank-detail-full { flex-basis: 100%; margin-top: 2px; margin-left: calc(1.2em + 12px); }
+
+.mini-scorers { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--text-dim); }
+.mini-scorers b { color: var(--brand); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.nfl-detail { font-size: 0.8rem; color: var(--text-dim); }
+
+/* ---------- expanded superlative content ---------- */
+
+/* Shared row layout for a name/points pair, used inside .tile-sublist and
+   .trade-side alike - previously scoped only under .tile-sublist, so the
+   trade-side rows silently rendered with no flex/space-between at all. */
+.sub-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+.sub-row .name { color: var(--text-dim); }
+.sub-row .pts { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.tile-sublist {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trade-sides {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.trade-side .sub-row { margin-top: 6px; }
+.trade-side .sub-row .name { color: var(--text); }
+
+.flip-matchup {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.flip-matchup .flip-pos { font-size: 0.68rem; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin-bottom: 6px; }
+.flip-matchup .flip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 3px 0;
+}
+.flip-matchup .flip-row.flip-winner .flip-pts { color: var(--good); }
+.flip-matchup .flip-row .flip-pts { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.round-tag {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  font-style: italic;
+  margin-top: 2px;
+}
+.round-tag.highlight {
+  color: var(--brand);
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Multi-line headings and team names split into lines of near-equal
+   length, never a lone orphan word on the last line (Ronjan's rule,
+   2026-10-20). Flex/block children only, which these all are. */
+h1, h2, h3, h4, .section-title, .subtitle, .tile-headline, .bracket-round-title,
+.chip-name, .team-row-name, .scorer-name, .bracket-team, .name {
+  text-wrap: balance;
+}
