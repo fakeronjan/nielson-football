@@ -236,4 +236,9 @@ details[open] .caret { transform: rotate(90deg); }
 .tside-p { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0 0 30px; }
 .tside-pts.sortcol { padding: 1px 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
 @media (max-width: 640px) { .tside-p { flex-direction: column; gap: 0; padding-left: 30px; } .tside-p + .tside-p { margin-top: 4px; } }
+.mgr-pick-l { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back-link { font-weight: 700; margin-right: 20px; min-height: 44px; display: inline-flex; align-items: center; }
 
+.mgr-pick-l { min-width: 0; max-width: 100%; }
+.mgr-pick select { width: 360px; max-width: 100%; text-overflow: ellipsis; }
+.alum-row .opp-link, .alum-row .win, .alum-row .loss { color: var(--mute); }
