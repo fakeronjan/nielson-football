@@ -125,12 +125,14 @@ h3.sb-h3 { margin: 0 0 8px; font-size: 17px; text-transform: uppercase; letter-s
 .seasons details:last-child { border-bottom: 2px solid var(--heavy); }
 .seasons summary { list-style: none; cursor: pointer; }
 .seasons summary::-webkit-details-marker { display: none; }
-.srow { display: grid; grid-template-columns: 76px minmax(0, 2.4fr) 64px 56px minmax(0, 1.3fr) minmax(0, 1.8fr) 24px; gap: 10px; padding: 12px 6px; align-items: center; min-height: 44px; }
+.srow { display: grid; grid-template-columns: 22px 76px minmax(0, 2.4fr) 64px 56px minmax(0, 1.3fr) minmax(0, 1.8fr); gap: 10px; padding: 12px 6px; align-items: center; min-height: 44px; }
 .srow.head { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); border-bottom: 2px solid var(--heavy); padding-top: 6px; padding-bottom: 6px; }
 .srow .yr { font-size: 18px; font-weight: 700; }
 .srow .tm { display: flex; gap: 8px; align-items: center; min-width: 0; }
-.srow .caret { color: var(--accent-ink); }
-details[open] .caret { transform: rotate(90deg); display: inline-block; }
+.srow .caret { color: var(--accent-ink); font-size: 20px; line-height: 1; transition: transform 0.15s; }
+.srow.total { font-weight: 700; border-top: 2px solid var(--heavy); border-bottom: 2px solid var(--heavy); }
+.srow .caret { display: inline-block; }
+details[open] .caret { transform: rotate(90deg); }
 .glog { padding: 0 6px 16px 86px; }
 .glog .t td { padding: 6px; }
 .glog tr.po td { background: var(--tint); }
@@ -163,7 +165,7 @@ details[open] .caret { transform: rotate(90deg); display: inline-block; }
   .h2h-list { display: block; }
 }
 @media (max-width: 860px) {
-  .srow { grid-template-columns: 56px minmax(0, 1fr) 56px 24px; }
+  .srow { grid-template-columns: 18px 56px minmax(0, 1fr) 56px; }
   .srow .c-seed, .srow .c-pts, .srow .c-fin { display: none; }
   .srow .fin-under { display: block; }
   .glog { padding-left: 0; }
