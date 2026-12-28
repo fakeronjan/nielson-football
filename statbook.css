@@ -230,4 +230,10 @@ details[open] .caret { transform: rotate(90deg); }
 .t .sortcol { background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 700; }
 .t th.sortcol { color: var(--ink); }
 .t td.sortcol .team-line { font-weight: 400; }
+.tside + .tside { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.tside-h { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.tside-pts { margin-left: auto; font-weight: 700; }
+.tside-p { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0 0 30px; }
+.tside-pts.sortcol { padding: 1px 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+@media (max-width: 640px) { .tside-p { flex-direction: column; gap: 0; padding-left: 30px; } .tside-p + .tside-p { margin-top: 4px; } }
 
