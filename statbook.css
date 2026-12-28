@@ -76,11 +76,12 @@ h3.sb-h3 { margin: 0 0 8px; font-size: 17px; text-transform: uppercase; letter-s
 .sb-sub { font-size: 13px; color: var(--dim); }
 .sb-controls { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: flex-start; }
 .sb-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-.sb-toggles { display: flex; gap: 8px; flex-wrap: wrap; }
-.sb-toggle { min-height: 44px; padding: 0 16px; border: 1px solid var(--heavy); background: transparent; color: var(--ink); cursor: pointer; }
-.sb-toggle[aria-pressed="true"] { background: var(--heavy); color: var(--paper); }
-.sb-toggle.pre { border-style: dashed; }
-.sb-toggle[disabled] { cursor: default; }
+.sb-switch { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left; }
+.sb-switch .track { flex: none; position: relative; width: 44px; height: 24px; border: 1px solid var(--heavy); background: transparent; transition: background 0.15s; }
+.sb-switch .knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--heavy); transition: transform 0.15s; }
+.sb-switch[aria-checked="true"] .track { background: var(--accent-ink); border-color: var(--accent-ink); }
+.sb-switch[aria-checked="true"] .knob { transform: translateX(20px); background: var(--paper); }
+.sb-switch:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
 .sb-contents { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 36px; font-size: 15px; }
 .sb-contents li { padding: 3px 0; break-inside: avoid; }
 .sb-contents .num { color: var(--accent-ink); font-weight: 700; }
@@ -100,7 +101,7 @@ h3.sb-h3 { margin: 0 0 8px; font-size: 17px; text-transform: uppercase; letter-s
 .who { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 6px; }
 .who:last-child { margin-bottom: 0; }
 .who > div { min-width: 0; }
-.lg { width: 28px; height: 28px; object-fit: cover; border: 1px solid var(--heavy); flex: none; background: #fff; }
+.lg { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; background: var(--panel); }
 .lg.sm { width: 22px; height: 22px; }
 .lg.lgx { width: 64px; height: 64px; }
 .lg-missing { display: inline-flex; align-items: center; justify-content: center; border: 1px dashed var(--mute); background: transparent; color: var(--dim); font-size: 10px; }
