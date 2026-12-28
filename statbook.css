@@ -227,3 +227,7 @@ details[open] .caret { transform: rotate(90deg); }
 .mgr-pick select:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 
 .mgr-pick + .sb-tabs { margin-top: -18px; }
+.t .sortcol { background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 700; }
+.t th.sortcol { color: var(--ink); }
+.t td.sortcol .team-line { font-weight: 400; }
+
