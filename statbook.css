@@ -255,3 +255,4 @@ body::after { content: ""; position: fixed; right: -60px; bottom: -60px; width: 
   .page::before { left: 4px; }
   body::after { width: 280px; height: 280px; right: -40px; bottom: -40px; }
 }
+.sb-eyebrow:empty { display: none; }
