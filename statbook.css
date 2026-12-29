@@ -256,3 +256,37 @@ body::after { content: ""; position: fixed; right: -60px; bottom: -60px; width: 
   body::after { width: 280px; height: 280px; right: -40px; bottom: -40px; }
 }
 .sb-eyebrow:empty { display: none; }
+
+/* manager Lineups tab: best starters in formation (offense faces up, line of scrimmage on top) */
+.lu { container-type: inline-size; --turf-a: #0f2a1d; --turf-b: #123221; --turf-edge: #2c5a3f; }
+html[data-theme="light"] .lu { --turf-a: #e3efe5; --turf-b: #d8e8db; --turf-edge: #a9c8b0; }
+.lu-field { position: relative; padding: 26px 10px 16px; background: repeating-linear-gradient(180deg, var(--turf-a) 0 48px, var(--turf-b) 48px 96px); border: 1px solid var(--turf-edge); }
+.lu-los { position: absolute; left: 0; right: 0; top: 12px; border-top: 2px solid var(--accent); opacity: 0.6; }
+.lu-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 10px;
+  grid-template-areas: "wr1 ol ol ol te wr2" ". wr3 . . flex ." ". rb1 qb qb rb2 ." ". . op op . ."; }
+.lu-ol { grid-area: ol; align-self: start; display: flex; justify-content: center; gap: 8px; padding-top: 4px; }
+.lu-ol u { width: 18px; height: 18px; border: 2px solid var(--mute); border-radius: 3px; opacity: 0.55; }
+.lu-pl, .lu-stc { text-align: center; min-width: 0; }
+.lu-pl img, .lu-stc img, .lu-noimg { display: block; width: 64px; height: 64px; margin: 0 auto 5px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--panel); border: 2px solid var(--accent); }
+.lu-pl i, .lu-stc i { display: block; font-style: normal; font-size: 12.5px; letter-spacing: 0.08em; color: var(--accent-ink); font-weight: 700; }
+.lu-pl b, .lu-stc b { display: block; font-size: 15.5px; line-height: 1.2; text-wrap: balance; }
+.lu-pts { display: block; font-size: 14.5px; line-height: 1.3; margin-top: 2px; }
+.lu-pts > span { white-space: nowrap; }
+.lu-rk { color: var(--dim); }
+.lu-st { display: block; font-size: 13px; color: var(--dim); }
+.lu-empty b { color: var(--mute); font-weight: 400; }
+.lu-st-row { margin-top: 14px; }
+.lu-sts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.lu-stc { background: var(--panel); border: 1px solid var(--rule); padding: 10px 14px; min-width: 170px; }
+.lu-stc img, .lu-stc .lu-noimg { width: 48px; height: 48px; }
+@container (max-width: 560px) {
+  .lu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px;
+    grid-template-areas: "wr1 te wr2" "wr3 . flex" "rb1 qb rb2" ". op ."; }
+  .lu-ol { display: none; }
+  .lu-pl img, .lu-pl .lu-noimg { width: 50px; height: 50px; }
+  .lu-pl b { font-size: 14.5px; }
+  .lu-pts { font-size: 13.5px; }
+  .lu-pl .lu-rk { display: block; }
+  .lu-pl .lu-dot { display: none; }
+  .lu-stc { min-width: 0; flex: 1 1 0; padding: 8px 6px; }
+}
